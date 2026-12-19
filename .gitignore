@@ -1,0 +1,40 @@
+# Android / Gradle
+.gradle/
+build/
+*/build/
+captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.aab
+*.ap_
+*.dex
+output-metadata.json
+
+# Android Studio / IntelliJ
+.idea/
+*.iml
+.navigation/
+
+# Local machine settings (SDK path) - never commit
+local.properties
+
+# Secrets - never commit keys or passwords
+.env
+.env.*
+*.keystore
+*.jks
+keystore.properties
+secrets.properties
+google-services.json
+.claude/settings.local.json
+
+# OS / editor junk
+.DS_Store
+Thumbs.db
+*.log
+
+# Python
+__pycache__/
+*.pyc
+.venv/

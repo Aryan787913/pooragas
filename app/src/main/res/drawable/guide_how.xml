@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Card 3: one light flick with the back of the spoon, then lift away -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="220dp" android:height="176dp"
+    android:viewportWidth="200" android:viewportHeight="160">
+    <path android:pathData="M10,150 H190" android:strokeColor="#66FFF7ED" android:strokeWidth="3" android:strokeLineCap="round" />
+    <path android:pathData="M38,12 H62 V30 H38 Z" android:strokeColor="#FFFFF7ED" android:strokeWidth="3" android:fillColor="#14FFFFFF" android:strokeLineJoin="round" />
+    <path android:pathData="M40,30 H60 A20,20 0 0 1 80,50 V138 A12,12 0 0 1 68,150 H32 A12,12 0 0 1 20,138 V50 A20,20 0 0 1 40,30 Z" android:strokeColor="#FFFFF7ED" android:strokeWidth="3" android:fillColor="#14FFFFFF" android:strokeLineJoin="round" />
+    <path android:pathData="M86,104 a14,14 0 0 1 0,28 M92,96 a24,24 0 0 1 0,44" android:strokeColor="#99FB923C" android:strokeWidth="3" android:strokeLineCap="round" />
+    <group android:rotation="-50" android:pivotX="130" android:pivotY="110">
+        <path android:pathData="M130,94 a9,14 0 1 1 0,28 a9,14 0 1 1 0,-28 Z" android:fillColor="#33FB923C" android:strokeColor="#FFFB923C" android:strokeWidth="3" />
+        <path android:pathData="M130,122 V170" android:strokeColor="#FFFB923C" android:strokeWidth="5" android:strokeLineCap="round" />
+    </group>
+    <path android:pathData="M150,72 Q170,60 172,40 M164,44 L172,40 L176,48" android:strokeColor="#FFFFF7ED" android:strokeWidth="3" android:strokeLineCap="round" android:strokeLineJoin="round" />
+</vector>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <!-- cylinder body -->
+    <path android:fillColor="#FF8A3D"
+        android:pathData="M42,40 h24 a8,8 0 0 1 8,8 v24 a8,8 0 0 1 -8,8 h-24 a8,8 0 0 1 -8,-8 v-24 a8,8 0 0 1 8,-8 z" />
+    <!-- valve -->
+    <path android:fillColor="#FF8A3D" android:pathData="M48,32 h12 v6 h-12 z" />
+    <!-- gas level band -->
+    <path android:fillColor="#FFD2A8" android:pathData="M38,58 h32 v4 h-32 z" />
+</vector>

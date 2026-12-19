@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:paddingBottom="12dp"
+            android:text="PooraGas data collector"
+            android:textSize="22sp"
+            android:textStyle="bold" />
+
+        <EditText
+            android:id="@+id/containerEdit"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Container (cylinder1, bottle1...)"
+            android:inputType="text" />
+
+        <EditText
+            android:id="@+id/fillEdit"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Fill level (kg for cylinders, % for bottles)"
+            android:inputType="numberDecimal" />
+
+        <EditText
+            android:id="@+id/heightEdit"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Tap height from bottom (cm)"
+            android:inputType="numberDecimal" />
+
+        <RadioGroup
+            android:id="@+id/modeGroup"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:paddingTop="8dp"
+            android:paddingBottom="8dp">
+
+            <RadioButton
+                android:id="@+id/radioTap"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:checked="true"
+                android:text="Tap (spoon)" />
+
+            <RadioButton
+                android:id="@+id/radioSweep"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="24dp"
+                android:text="Sweep" />
+        </RadioGroup>
+
+        <TextView
+            android:id="@+id/peakText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:paddingTop="12dp"
+            android:paddingBottom="12dp"
+            android:text="-- Hz"
+            android:textSize="56sp"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/startBtn"
+            android:layout_width="match_parent"
+            android:layout_height="64dp"
+            android:text="Start listening" />
+
+        <Button
+            android:id="@+id/undoBtn"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Undo last" />
+
+        <TextView
+            android:id="@+id/statusText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingTop="16dp"
+            android:text="Fill in the container, fill level and height. Then press Start listening and tap with a spoon."
+            android:textSize="15sp" />
+
+    </LinearLayout>
+</ScrollView>

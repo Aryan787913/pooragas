@@ -1,0 +1,615 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- PooraGas · Ember glass. All original view IDs kept. Weigh + settings live in a bottom sheet. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/pg_bg">
+
+    <!-- Background orbs (blurred on Android 12+) -->
+    <com.pooragas.datacollector.OrbView
+        android:layout_width="340dp"
+        android:layout_height="340dp"
+        android:layout_gravity="top|end"
+        android:layout_marginTop="-90dp"
+        android:layout_marginEnd="-140dp"
+        android:alpha="0.55"
+        android:tag="#EA580C" />
+
+    <com.pooragas.datacollector.OrbView
+        android:layout_width="300dp"
+        android:layout_height="300dp"
+        android:layout_gravity="start|center_vertical"
+        android:layout_marginStart="-150dp"
+        android:alpha="0.45"
+        android:tag="#6D28D9" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipToPadding="false"
+        android:fitsSystemWindows="true">
+
+        <com.pooragas.datacollector.RiseInLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="20dp"
+            android:paddingTop="16dp"
+            android:paddingEnd="20dp"
+            android:paddingBottom="32dp">
+
+            <!-- Header: title (long-press = Data mode) + settings button -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingBottom="16dp">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/titleText"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/sora_bold"
+                        android:text="PooraGas"
+                        android:textColor="@color/pg_text"
+                        android:textSize="26sp" />
+
+                    <TextView
+                        style="@style/PooraBody"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Tap your cylinder. Know your gas. Works offline."
+                        android:textSize="13sp" />
+                </LinearLayout>
+
+                <ImageButton
+                    android:id="@+id/settingsBtn"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:background="@drawable/bg_tile"
+                    android:contentDescription="Weigh and settings"
+                    android:src="@drawable/ic_pg_settings" />
+            </LinearLayout>
+
+            <!-- 1. Hero card -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_card"
+                android:orientation="vertical"
+                android:padding="20dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <com.pooragas.datacollector.CylinderGaugeView
+                        android:id="@+id/gauge"
+                        android:layout_width="104dp"
+                        android:layout_height="208dp"
+                        android:contentDescription="Gas level"
+                        android:max="100"
+                        android:progress="0" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="20dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                style="@style/PooraBody"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:text="Gas left"
+                                android:textSize="13sp" />
+
+                            <ImageButton
+                                android:id="@+id/infoBtn"
+                                android:layout_width="44dp"
+                                android:layout_height="44dp"
+                                android:layout_marginEnd="-10dp"
+                                android:background="@android:color/transparent"
+                                android:contentDescription="How PooraGas works and how accurate it is"
+                                android:src="@drawable/ic_pg_info" />
+                        </LinearLayout>
+
+                        <com.pooragas.datacollector.KgTextView
+                            android:id="@+id/kgText"
+                            android:layout_width="match_parent"
+                            android:layout_height="76dp"
+                            android:autoSizeMaxTextSize="64sp"
+                            android:autoSizeMinTextSize="28sp"
+                            android:autoSizeStepGranularity="2sp"
+                            android:autoSizeTextType="uniform"
+                            android:fontFamily="@font/sora_bold"
+                            android:fontFeatureSettings="tnum"
+                            android:gravity="center_vertical"
+                            android:includeFontPadding="false"
+                            android:maxLines="1"
+                            android:text="-- kg"
+                            android:textColor="@color/pg_text"
+                            android:textSize="64sp" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/inter_regular"
+                            android:text="Approximate estimate, not a weighing scale"
+                            android:textColor="@color/pg_text_faint"
+                            android:textSize="12sp" />
+
+                        <com.pooragas.datacollector.DaysTextView
+                            android:id="@+id/daysText"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:fontFamily="@font/sora_semibold"
+                            android:fontFeatureSettings="tnum"
+                            android:lineSpacingExtra="4sp"
+                            android:text=""
+                            android:textColor="@color/pg_text"
+                            android:textSize="20sp" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- 2. Technical numbers, collapsed -->
+                <com.pooragas.datacollector.DetailsChipLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/bg_chip"
+                        android:clickable="true"
+                        android:drawableEnd="@drawable/ic_pg_chevron"
+                        android:drawablePadding="4dp"
+                        android:focusable="true"
+                        android:fontFamily="@font/inter_semibold"
+                        android:gravity="center_vertical"
+                        android:minHeight="44dp"
+                        android:paddingStart="16dp"
+                        android:paddingEnd="12dp"
+                        android:text="Details"
+                        android:textColor="@color/pg_text_soft"
+                        android:textSize="13sp" />
+
+                    <TextView
+                        android:id="@+id/detailText"
+                        style="@style/PooraBody"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:fontFeatureSettings="tnum"
+                        android:text="No check yet."
+                        android:textSize="12sp" />
+                </com.pooragas.datacollector.DetailsChipLayout>
+            </LinearLayout>
+
+            <!-- 3. Main button, with tap dots on top while listening -->
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="64dp"
+                android:layout_marginTop="16dp">
+
+                <com.pooragas.datacollector.BreathingButton
+                    android:id="@+id/checkBtn"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="@drawable/bg_btn_primary"
+                    android:elevation="10dp"
+                    android:fontFamily="@font/sora_semibold"
+                    android:outlineAmbientShadowColor="#FFEA580C"
+                    android:outlineSpotShadowColor="#FFEA580C"
+                    android:text="Tap to check gas"
+                    android:textColor="@color/pg_on_orange"
+                    android:textSize="17sp" />
+
+                <com.pooragas.datacollector.TapDotsView
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:elevation="12dp" />
+            </FrameLayout>
+
+            <com.pooragas.datacollector.StatusTextView
+                android:id="@+id/statusText"
+                style="@style/PooraBody"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:paddingStart="4dp"
+                android:paddingEnd="4dp"
+                android:text="Put the phone on the floor near the cylinder. Press the button, wait for the buzz, then tap your marked spot with a spoon." />
+
+            <!-- While listening: Cancel and "?" (how to tap) -->
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="4dp"
+                android:orientation="horizontal">
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/cancelBtn"
+                    android:layout_width="wrap_content"
+                    android:layout_height="44dp"
+                    android:background="@drawable/bg_chip"
+                    android:paddingStart="24dp"
+                    android:paddingEnd="24dp"
+                    android:text="Cancel"
+                    android:textColor="@color/pg_text_soft"
+                    android:textSize="14sp"
+                    android:visibility="gone" />
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/helpBtn"
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
+                    android:layout_marginStart="12dp"
+                    android:background="@drawable/bg_chip"
+                    android:contentDescription="How to tap"
+                    android:fontFamily="@font/sora_bold"
+                    android:text="\?"
+                    android:textColor="@color/pg_orange"
+                    android:textSize="18sp"
+                    android:visibility="gone" />
+            </LinearLayout>
+
+            <!-- 4b. Delivery Check: for when the delivery person is at the door -->
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/deliveryBtn"
+                android:layout_width="match_parent"
+                android:layout_height="80dp"
+                android:layout_marginTop="16dp"
+                android:background="@drawable/bg_tile"
+                android:drawableStart="@drawable/ic_pg_delivery"
+                android:drawableEnd="@drawable/ic_pg_chevron"
+                android:drawablePadding="16dp"
+                android:fontFamily="@font/sora_semibold"
+                android:gravity="center_vertical|start"
+                android:paddingStart="20dp"
+                android:paddingEnd="16dp"
+                android:text="Delivery check\nNew cylinder at the door? Check before you take it."
+                android:textSize="15sp" />
+
+            <!-- 5. Actions: 2 × 2 glass tiles -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:orientation="horizontal">
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/newBtn"
+                    android:layout_width="0dp"
+                    android:layout_height="96dp"
+                    android:layout_marginEnd="6dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_tile"
+                    android:drawableTop="@drawable/ic_pg_add"
+                    android:drawablePadding="8dp"
+                    android:paddingTop="20dp"
+                    android:text="New cylinder"
+                    android:textSize="14sp" />
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/finishBtn"
+                    android:layout_width="0dp"
+                    android:layout_height="96dp"
+                    android:layout_marginStart="6dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_tile"
+                    android:drawableTop="@drawable/ic_pg_flame_off"
+                    android:drawablePadding="8dp"
+                    android:paddingTop="20dp"
+                    android:text="Gas finished"
+                    android:textSize="14sp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:orientation="horizontal">
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/scanBtn"
+                    android:layout_width="0dp"
+                    android:layout_height="96dp"
+                    android:layout_marginEnd="6dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_tile"
+                    android:drawableTop="@drawable/ic_pg_camera"
+                    android:drawablePadding="8dp"
+                    android:paddingTop="20dp"
+                    android:text="Safety scan"
+                    android:textSize="14sp" />
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/bookBtn"
+                    android:layout_width="0dp"
+                    android:layout_height="96dp"
+                    android:layout_marginStart="6dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_tile"
+                    android:drawableTop="@drawable/ic_pg_call"
+                    android:drawablePadding="8dp"
+                    android:paddingTop="20dp"
+                    android:text="Book refill"
+                    android:textSize="14sp" />
+            </LinearLayout>
+
+            <!-- Safety result -->
+            <TextView
+                android:id="@+id/safetyText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/bg_card"
+                android:drawableStart="@drawable/ic_pg_shield"
+                android:drawablePadding="12dp"
+                android:fontFamily="@font/inter_semibold"
+                android:gravity="center_vertical"
+                android:minHeight="56dp"
+                android:padding="16dp"
+                android:text="Safety code: not scanned yet."
+                android:textColor="@color/pg_text"
+                android:textSize="14sp" />
+
+            <!-- 6. History -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:background="@drawable/bg_card"
+                android:orientation="vertical"
+                android:padding="20dp">
+
+                <TextView
+                    style="@style/PooraCardTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Recent checks" />
+
+                <com.pooragas.datacollector.SparkHistoryTextView
+                    android:id="@+id/historyText"
+                    style="@style/PooraBody"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:fontFeatureSettings="tnum"
+                    android:text="No checks yet."
+                    android:textSize="12sp" />
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/shareBtn"
+                    android:layout_width="match_parent"
+                    android:layout_height="52dp"
+                    android:layout_marginTop="16dp"
+                    android:background="@drawable/bg_pill_outline"
+                    android:text="Share report for gas agency"
+                    android:textColor="@color/pg_orange" />
+            </LinearLayout>
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/dataBtn"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="16dp"
+                android:background="@android:color/transparent"
+                android:text="Data mode (for testing)"
+                android:visibility="gone"
+                android:textColor="@color/pg_text_faint"
+                android:textSize="13sp" />
+
+        </com.pooragas.datacollector.RiseInLayout>
+    </ScrollView>
+
+    <!-- Bottom sheet: opened by the settings button, closed by tapping outside or Back -->
+    <com.pooragas.datacollector.SheetLayout
+        android:id="@+id/settingsSheet"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#99000000"
+        android:fitsSystemWindows="true"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom"
+            android:layout_marginTop="72dp"
+            android:background="@drawable/bg_sheet"
+            android:clickable="true"
+            android:focusable="true"
+            android:orientation="vertical">
+
+            <View
+                android:layout_width="40dp"
+                android:layout_height="4dp"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/bg_chip" />
+
+            <ScrollView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingStart="20dp"
+                    android:paddingTop="8dp"
+                    android:paddingEnd="20dp"
+                    android:paddingBottom="24dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/sora_bold"
+                        android:text="Weigh and settings"
+                        android:textColor="@color/pg_text"
+                        android:textSize="20sp" />
+
+                    <androidx.appcompat.widget.AppCompatButton
+                        android:id="@+id/guideBtn"
+                        android:layout_width="match_parent"
+                        android:layout_height="52dp"
+                        android:layout_marginTop="16dp"
+                        android:background="@drawable/bg_pill_outline"
+                        android:drawableStart="@drawable/ic_pg_tap"
+                        android:drawablePadding="8dp"
+                        android:paddingStart="20dp"
+                        android:paddingEnd="20dp"
+                        android:text="How to tap (guide)"
+                        android:textColor="@color/pg_orange" />
+
+            <!-- Weigh check -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:background="@drawable/bg_card"
+                android:orientation="vertical"
+                android:padding="20dp">
+
+                <TextView
+                    style="@style/PooraCardTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Weigh check" />
+
+                <TextView
+                    style="@style/PooraBody"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="If you have a scale. Scale reading minus TW = gas inside." />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:orientation="horizontal">
+
+                    <EditText
+                        android:id="@+id/scaleEdit"
+                        style="@style/PooraInput"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="6dp"
+                        android:layout_weight="1"
+                        android:hint="Scale kg"
+                        android:importantForAutofill="no"
+                        android:inputType="numberDecimal" />
+
+                    <EditText
+                        android:id="@+id/twEdit"
+                        style="@style/PooraInput"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="6dp"
+                        android:layout_weight="1"
+                        android:hint="TW on collar"
+                        android:importantForAutofill="no"
+                        android:inputType="numberDecimal" />
+                </LinearLayout>
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/weighBtn"
+                    android:layout_width="match_parent"
+                    android:layout_height="52dp"
+                    android:layout_marginTop="12dp"
+                    android:background="@drawable/bg_pill_outline"
+                    android:text="Weigh check"
+                    android:textColor="@color/pg_orange" />
+            </LinearLayout>
+
+            <!-- Settings -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:background="@drawable/bg_card"
+                android:orientation="vertical"
+                android:padding="20dp">
+
+                <TextView
+                    style="@style/PooraCardTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Voice and settings" />
+
+                <RadioGroup
+                    android:id="@+id/langGroup"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:orientation="horizontal">
+
+                    <RadioButton
+                        android:id="@+id/radioHindi"
+                        android:layout_width="wrap_content"
+                        android:layout_height="48dp"
+                        android:buttonTint="@color/pg_orange"
+                        android:fontFamily="@font/noto_devanagari_semibold"
+                        android:text="हिंदी"
+                        android:textColor="@color/pg_text"
+                        android:textSize="15sp" />
+
+                    <RadioButton
+                        android:id="@+id/radioEnglish"
+                        android:layout_width="wrap_content"
+                        android:layout_height="48dp"
+                        android:layout_marginStart="24dp"
+                        android:buttonTint="@color/pg_orange"
+                        android:text="English"
+                        android:textColor="@color/pg_text"
+                        android:textSize="15sp" />
+                </RadioGroup>
+
+                <EditText
+                    android:id="@+id/usualDaysEdit"
+                    style="@style/PooraInput"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:hint="Days a cylinder usually lasts (e.g. 30)"
+                    android:importantForAutofill="no"
+                    android:inputType="number" />
+
+                <EditText
+                    android:id="@+id/bookingEdit"
+                    style="@style/PooraInput"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:hint="Gas booking phone number"
+                    android:importantForAutofill="no"
+                    android:inputType="phone" />
+            </LinearLayout>
+
+                </LinearLayout>
+            </ScrollView>
+        </LinearLayout>
+    </com.pooragas.datacollector.SheetLayout>
+</FrameLayout>

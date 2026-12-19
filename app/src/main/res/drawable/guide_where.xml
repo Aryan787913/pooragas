@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Card 2: tap one marked dot on the lower middle of the body (green band) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="220dp" android:height="176dp"
+    android:viewportWidth="200" android:viewportHeight="160">
+    <path android:pathData="M10,150 H190" android:strokeColor="#66FFF7ED" android:strokeWidth="3" android:strokeLineCap="round" />
+    <path android:pathData="M70,108 H130 V140 H70 Z" android:fillColor="#404ADE80" />
+    <path android:pathData="M88,10 H112 V28 H88 Z" android:strokeColor="#FFFFF7ED" android:strokeWidth="3" android:fillColor="#14FFFFFF" android:strokeLineJoin="round" />
+    <path android:pathData="M90,28 H110 A20,20 0 0 1 130,48 V138 A12,12 0 0 1 118,150 H82 A12,12 0 0 1 70,138 V48 A20,20 0 0 1 90,28 Z" android:strokeColor="#FFFFF7ED" android:strokeWidth="3" android:strokeLineJoin="round" />
+    <path android:pathData="M72,84 H82 M88,84 H98 M104,84 H114 M120,84 H128" android:strokeColor="#FFF87171" android:strokeWidth="3" android:strokeLineCap="round" />
+    <path android:pathData="M95,34 l10,10 M105,34 l-10,10 M95,14 l10,10 M105,14 l-10,10" android:strokeColor="#FFF87171" android:strokeWidth="3" android:strokeLineCap="round" />
+    <path android:pathData="M100,118 a6,6 0 1 1 0,12 a6,6 0 1 1 0,-12 Z" android:fillColor="#FFFB923C" />
+    <path android:pathData="M50,148 V110 M45,115 L50,110 L55,115" android:strokeColor="#FF4ADE80" android:strokeWidth="3" android:strokeLineCap="round" android:strokeLineJoin="round" />
+</vector>

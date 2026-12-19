@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Kept from the project template -->
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <!-- PooraGas · Ember glass -->
+    <color name="pg_bg">#FF0E0A08</color>
+    <color name="pg_text">#FFFFF7ED</color>
+    <color name="pg_text_soft">#B3FFF7ED</color>
+    <color name="pg_text_faint">#8CFFF7ED</color>
+    <color name="pg_orange">#FFFB923C</color>
+    <color name="pg_orange_deep">#FFEA580C</color>
+    <color name="pg_amber">#FFF59E0B</color>
+    <color name="pg_on_orange">#FF1C0A02</color>
+    <color name="pg_green">#FF4ADE80</color>
+    <color name="pg_glass">#14FFFFFF</color>
+    <color name="pg_glass_pressed">#24FFFFFF</color>
+    <color name="pg_glass_line">#2EFFFFFF</color>
+    <color name="pg_input">#0FFFFFFF</color>
+</resources>

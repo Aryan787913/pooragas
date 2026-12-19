@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Card 4: phone flat on a folded towel, about one hand from the cylinder -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="220dp" android:height="176dp"
+    android:viewportWidth="200" android:viewportHeight="160">
+    <path android:pathData="M10,150 H190" android:strokeColor="#66FFF7ED" android:strokeWidth="3" android:strokeLineCap="round" />
+    <path android:pathData="M38,12 H62 V30 H38 Z" android:strokeColor="#FFFFF7ED" android:strokeWidth="3" android:fillColor="#14FFFFFF" android:strokeLineJoin="round" />
+    <path android:pathData="M40,30 H60 A20,20 0 0 1 80,50 V138 A12,12 0 0 1 68,150 H32 A12,12 0 0 1 20,138 V50 A20,20 0 0 1 40,30 Z" android:strokeColor="#FFFFF7ED" android:strokeWidth="3" android:fillColor="#14FFFFFF" android:strokeLineJoin="round" />
+    <path android:pathData="M104,136 H178 A4,4 0 0 1 182,140 V150 H100 V140 A4,4 0 0 1 104,136 Z" android:fillColor="#40FFF7ED" />
+    <path android:pathData="M112,128 H170 A3,3 0 0 1 173,131 V136 H109 V131 A3,3 0 0 1 112,128 Z" android:fillColor="#FF1C0A02" android:strokeColor="#FFFB923C" android:strokeWidth="2.5" />
+    <path android:pathData="M84,112 H106 M89,107 L84,112 L89,117 M101,107 L106,112 L101,117" android:strokeColor="#FF4ADE80" android:strokeWidth="3" android:strokeLineCap="round" android:strokeLineJoin="round" />
+</vector>
