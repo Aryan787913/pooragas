@@ -5,7 +5,7 @@ Your phone and a spoon tell you how much cooking gas is left in a steel LPG cyli
 
 Team Axhhed (Aaryan Singh)
 
-| ⬇ **[Download the APK](release/PooraGas.apk)** | 📊 **[Pitch deck (PDF)](docs/pitch-deck/PooraGas-Round2-pitch-deck.pdf)** | 📱 **[App screens and design](docs/UI.md)** | 🎬 **[Video script](docs/video-script.md)** |
+| ⬇ **[Download the APK](release/PooraGas.apk)** | 📊 **[Pitch deck (PDF)](docs/pitch-deck/PooraGas-pitch-deck.pdf)** | 📱 **[App screens and design](docs/UI.md)** | 🎬 **[Video script](docs/video-script.md)** |
 | --- | --- | --- | --- |
 
 ![PooraGas pitch deck cover](docs/images/deck-cover.png)
