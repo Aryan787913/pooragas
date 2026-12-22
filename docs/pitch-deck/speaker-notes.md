@@ -1,4 +1,4 @@
-# PooraGas – Round 2 pitch deck: speaker notes
+# PooraGas pitch deck: speaker notes
 
 ## Slide 1 (cover)
 
